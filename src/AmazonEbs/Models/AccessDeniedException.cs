@@ -1,0 +1,26 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonEbs.Core.Models;
+using AmazonEbs.Models.Enums;
+
+namespace AmazonEbs.Models;
+
+public record AccessDeniedException
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("Message")]
+    public string? Message { get; init; }
+
+    /// <summary>
+    /// The reason for the exception.
+    /// </summary>
+    [JsonPropertyName("Reason")]
+    public required Reason Reason
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}
