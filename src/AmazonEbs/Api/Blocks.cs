@@ -54,6 +54,32 @@ public sealed class Blocks
             cancellationToken);
 
     /// <summary>
+    /// Get Snapshot Block
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetSnapshotBlockResponse"/> of <see cref="GetSnapshotBlockError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the data in a block in an Amazon Elastic Block Store snapshot. You should always retry requests that receive server (5xx) error responses, and ThrottlingException and RequestThrottledException client error responses. For more information see Error retries in the Amazon Elastic Compute Cloud User Guide.
+    /// </remarks>
+    public Task<ApiResult<GetSnapshotBlockResponse, GetSnapshotBlockError>> GetSnapshotBlockAsResult(GetSnapshotBlockRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/snapshots/{SnapshotId}/blocks/{BlockIndex}"),
+            [new TemplateParam("SnapshotId", request.SnapshotId), new TemplateParam("BlockIndex", request.BlockIndex)],
+            [new Param("blockToken", request.BlockToken)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetSnapshotBlockResponse>(),
+            GetSnapshotBlockError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Snapshot Blocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -85,6 +111,36 @@ public sealed class Blocks
             cancellationToken);
 
     /// <summary>
+    /// List Snapshot Blocks
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListSnapshotBlocksResponse"/> of <see cref="ListSnapshotBlocksError"/> instance.</returns>
+    /// <remarks>
+    /// Returns information about the blocks in an Amazon Elastic Block Store snapshot. You should always retry requests that receive server (5xx) error responses, and ThrottlingException and RequestThrottledException client error responses. For more information see Error retries in the Amazon Elastic Compute Cloud User Guide.
+    /// </remarks>
+    public Task<ApiResult<ListSnapshotBlocksResponse, ListSnapshotBlocksError>> ListSnapshotBlocksAsResult(ListSnapshotBlocksRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/snapshots/{SnapshotId}/blocks"),
+            [new TemplateParam("SnapshotId", request.SnapshotId)],
+            [
+                new Param("pageToken", request.PageToken),
+                new Param("maxResults", request.MaxResults),
+                new Param("startingBlockIndex", request.StartingBlockIndex),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListSnapshotBlocksResponse>(),
+            ListSnapshotBlocksError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Put Snapshot Block
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -99,6 +155,38 @@ public sealed class Blocks
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/snapshots/{SnapshotId}/blocks/{BlockIndex}"),
+            [new TemplateParam("SnapshotId", request.SnapshotId), new TemplateParam("BlockIndex", request.BlockIndex)],
+            [],
+            [
+                new HeaderParam("x-amz-Data-Length", request.XAmzDataLength),
+                new HeaderParam("x-amz-Checksum", request.XAmzChecksum),
+                new HeaderParam("x-amz-Checksum-Algorithm", request.XAmzChecksumAlgorithm),
+                new HeaderParam("x-amz-Progress", request.XAmzProgress),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<PutSnapshotBlockResponse>(),
+            PutSnapshotBlockError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Put Snapshot Block
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PutSnapshotBlockResponse"/> of <see cref="PutSnapshotBlockError"/> instance.</returns>
+    /// <remarks>
+    /// Writes a block of data to a snapshot. If the specified block contains data, the existing data is overwritten. The target snapshot must be in the pending state. Data written to a snapshot must be aligned with 512-KiB sectors. You should always retry requests that receive server (5xx) error responses, and ThrottlingException and RequestThrottledException client error responses. For more information see Error retries in the Amazon Elastic Compute Cloud User Guide.
+    /// </remarks>
+    public Task<ApiResult<PutSnapshotBlockResponse, PutSnapshotBlockError>> PutSnapshotBlockAsResult(PutSnapshotBlockRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/snapshots/{SnapshotId}/blocks/{BlockIndex}"),
             [new TemplateParam("SnapshotId", request.SnapshotId), new TemplateParam("BlockIndex", request.BlockIndex)],
             [],

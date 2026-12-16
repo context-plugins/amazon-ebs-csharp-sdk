@@ -13,6 +13,7 @@ Accessor: `client.Blocks` · Source: `src/AmazonEbs/Api/Blocks.cs` · 3 operatio
   - required: `SnapshotId`, `BlockIndex`, `BlockToken`
 - **Query params (wire ← C#)**: `blockToken` ← `BlockToken`
 - **Returns**: `GetSnapshotBlockResponse`
+- **Result**: `Task<ApiResult<GetSnapshotBlockResponse, GetSnapshotBlockError>> GetSnapshotBlockAsResult(GetSnapshotBlockRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSnapshotBlockError>` — **Case A (typed)**
 - **Error accessors**: `TryGetRequestThrottledException([NotNullWhen(true)] out RequestThrottledException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Blocks` · Source: `src/AmazonEbs/Api/Blocks.cs` · 3 operatio
   - required: `SnapshotId`
 - **Query params (wire ← C#)**: `pageToken` ← `PageToken`, `maxResults` ← `MaxResults`, `startingBlockIndex` ← `StartingBlockIndex`
 - **Returns**: `ListSnapshotBlocksResponse`
+- **Result**: `Task<ApiResult<ListSnapshotBlocksResponse, ListSnapshotBlocksError>> ListSnapshotBlocksAsResult(ListSnapshotBlocksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSnapshotBlocksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetRequestThrottledException([NotNullWhen(true)] out RequestThrottledException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.Blocks` · Source: `src/AmazonEbs/Api/Blocks.cs` · 3 operatio
 - **Signature**: `PutSnapshotBlock(PutSnapshotBlockRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SnapshotId`, `BlockIndex`, `XAmzDataLength`, `XAmzChecksum`, `XAmzChecksumAlgorithm`
 - **Returns**: `PutSnapshotBlockResponse`
+- **Result**: `Task<ApiResult<PutSnapshotBlockResponse, PutSnapshotBlockError>> PutSnapshotBlockAsResult(PutSnapshotBlockRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutSnapshotBlockError>` — **Case A (typed)**
 - **Error accessors**: `TryGetRequestThrottledException([NotNullWhen(true)] out RequestThrottledException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

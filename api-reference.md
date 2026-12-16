@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -53,6 +53,34 @@ catch (ApiException<CompleteSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonEbsAmazonElasticBlockStoreEbsApi.CompleteSnapshotAsResult(new CompleteSnapshotRequest
+{
+    SnapshotId = "some example string",
+    XAmzChangedBlocksCount = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CompleteSnapshotResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRequestThrottledException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RequestThrottledException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -71,6 +99,8 @@ catch (ApiException<CompleteSnapshotError> ex)
 **OnSuccess**: <code>[CompleteSnapshotResponse](src/AmazonEbs/Models/CompleteSnapshotResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEbs/Core/Exceptions/ApiException.cs)&lt;[CompleteSnapshotError](src/AmazonEbs/Errors/CompleteSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CompleteSnapshotResponse, CompleteSnapshotError&gt;&gt; CompleteSnapshotAsResult(CompleteSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -122,6 +152,33 @@ catch (ApiException<ListChangedBlocksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonEbsAmazonElasticBlockStoreEbsApi.ListChangedBlocksAsResult(new ListChangedBlocksRequest
+{
+    SecondSnapshotId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListChangedBlocksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRequestThrottledException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RequestThrottledException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -140,6 +197,8 @@ catch (ApiException<ListChangedBlocksError> ex)
 **OnSuccess**: <code>[ListChangedBlocksResponse](src/AmazonEbs/Models/ListChangedBlocksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEbs/Core/Exceptions/ApiException.cs)&lt;[ListChangedBlocksError](src/AmazonEbs/Errors/ListChangedBlocksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListChangedBlocksResponse, ListChangedBlocksError&gt;&gt; ListChangedBlocksAsResult(ListChangedBlocksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -188,6 +247,30 @@ catch (ApiException<StartSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonEbsAmazonElasticBlockStoreEbsApi.StartSnapshotAsResult(new StartSnapshotRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartSnapshotResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConcurrentLimitExceededException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConcurrentLimitExceededException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -206,6 +289,8 @@ catch (ApiException<StartSnapshotError> ex)
 **OnSuccess**: <code>[StartSnapshotResponse](src/AmazonEbs/Models/StartSnapshotResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEbs/Core/Exceptions/ApiException.cs)&lt;[StartSnapshotError](src/AmazonEbs/Errors/StartSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartSnapshotResponse, StartSnapshotError&gt;&gt; StartSnapshotAsResult(StartSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -263,6 +348,35 @@ catch (ApiException<GetSnapshotBlockError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Blocks.GetSnapshotBlockAsResult(new GetSnapshotBlockRequest
+{
+    SnapshotId = "some example string",
+    BlockIndex = 1,
+    BlockToken = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSnapshotBlockResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRequestThrottledException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RequestThrottledException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -281,6 +395,8 @@ catch (ApiException<GetSnapshotBlockError> ex)
 **OnSuccess**: <code>[GetSnapshotBlockResponse](src/AmazonEbs/Models/GetSnapshotBlockResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEbs/Core/Exceptions/ApiException.cs)&lt;[GetSnapshotBlockError](src/AmazonEbs/Errors/GetSnapshotBlockError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSnapshotBlockResponse, GetSnapshotBlockError&gt;&gt; GetSnapshotBlockAsResult(GetSnapshotBlockRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -332,6 +448,33 @@ catch (ApiException<ListSnapshotBlocksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Blocks.ListSnapshotBlocksAsResult(new ListSnapshotBlocksRequest
+{
+    SnapshotId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSnapshotBlocksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRequestThrottledException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RequestThrottledException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -350,6 +493,8 @@ catch (ApiException<ListSnapshotBlocksError> ex)
 **OnSuccess**: <code>[ListSnapshotBlocksResponse](src/AmazonEbs/Models/ListSnapshotBlocksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEbs/Core/Exceptions/ApiException.cs)&lt;[ListSnapshotBlocksError](src/AmazonEbs/Errors/ListSnapshotBlocksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSnapshotBlocksResponse, ListSnapshotBlocksError&gt;&gt; ListSnapshotBlocksAsResult(ListSnapshotBlocksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -405,6 +550,37 @@ catch (ApiException<PutSnapshotBlockError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Blocks.PutSnapshotBlockAsResult(new PutSnapshotBlockRequest
+{
+    SnapshotId = "some example string",
+    BlockIndex = 1,
+    XAmzDataLength = 1,
+    XAmzChecksum = "some example string",
+    XAmzChecksumAlgorithm = XAmzChecksumAlgorithm.Sha256,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutSnapshotBlockResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRequestThrottledException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RequestThrottledException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -423,6 +599,8 @@ catch (ApiException<PutSnapshotBlockError> ex)
 **OnSuccess**: <code>[PutSnapshotBlockResponse](src/AmazonEbs/Models/PutSnapshotBlockResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEbs/Core/Exceptions/ApiException.cs)&lt;[PutSnapshotBlockError](src/AmazonEbs/Errors/PutSnapshotBlockError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutSnapshotBlockResponse, PutSnapshotBlockError&gt;&gt; PutSnapshotBlockAsResult(PutSnapshotBlockRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

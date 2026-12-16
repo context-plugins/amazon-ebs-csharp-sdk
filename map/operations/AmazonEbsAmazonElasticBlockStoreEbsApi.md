@@ -12,6 +12,7 @@ Accessor: `client.AmazonEbsAmazonElasticBlockStoreEbsApi` · Source: `src/Amazon
 - **Signature**: `CompleteSnapshot(CompleteSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SnapshotId`, `XAmzChangedBlocksCount`
 - **Returns**: `CompleteSnapshotResponse`
+- **Result**: `Task<ApiResult<CompleteSnapshotResponse, CompleteSnapshotError>> CompleteSnapshotAsResult(CompleteSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CompleteSnapshotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetRequestThrottledException([NotNullWhen(true)] out RequestThrottledException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.AmazonEbsAmazonElasticBlockStoreEbsApi` · Source: `src/Amazon
   - required: `SecondSnapshotId`
 - **Query params (wire ← C#)**: `firstSnapshotId` ← `FirstSnapshotId`, `pageToken` ← `PageToken`, `maxResults` ← `MaxResults`, `startingBlockIndex` ← `StartingBlockIndex`
 - **Returns**: `ListChangedBlocksResponse`
+- **Result**: `Task<ApiResult<ListChangedBlocksResponse, ListChangedBlocksError>> ListChangedBlocksAsResult(ListChangedBlocksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListChangedBlocksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetRequestThrottledException([NotNullWhen(true)] out RequestThrottledException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.AmazonEbsAmazonElasticBlockStoreEbsApi` · Source: `src/Amazon
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartSnapshot(StartSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartSnapshotResponse`
+- **Result**: `Task<ApiResult<StartSnapshotResponse, StartSnapshotError>> StartSnapshotAsResult(StartSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartSnapshotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConcurrentLimitExceededException([NotNullWhen(true)] out ConcurrentLimitExceededException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
